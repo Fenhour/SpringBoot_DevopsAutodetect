@@ -52,11 +52,11 @@ python -m tracepilot scan
 python -m tracepilot scan --diagnose
 python -m tracepilot findings
 python -m tracepilot run --case <finding-id>
-python -m tracepilot serve --port 8000
+python -m tracepilot serve --port 8090
 python -m tracepilot mcp
 ```
 
-Web 控制台：http://localhost:8000（Docker 中映射为 http://localhost:8090）。
+Web 控制台：http://localhost:8090。
 
 ## 工具
 

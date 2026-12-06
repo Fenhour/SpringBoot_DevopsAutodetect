@@ -14,7 +14,7 @@ diagnose:
 	.venv/Scripts/python.exe -m tracepilot scan --diagnose
 
 serve:
-	.venv/Scripts/python.exe -m tracepilot serve --port 8000
+	.venv/Scripts/python.exe -m tracepilot serve --port 8090
 
 findings:
 	.venv/Scripts/python.exe -m tracepilot findings

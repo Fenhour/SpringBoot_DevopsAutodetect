@@ -22,8 +22,8 @@ echo
 
 echo "[3/3] generate 30 authenticated requests"
 for i in $(seq 1 30); do
-  curl -s -b /tmp/autodetect-cookie.txt "$BASE/users/me" >/dev/null || true
-  curl -s -b /tmp/autodetect-cookie.txt "$BASE/log?page=1&size=5" >/dev/null || true
+  curl -s -b /tmp/autodetect-cookie.txt "$BASE/profile" >/dev/null || true
+  curl -s -b /tmp/autodetect-cookie.txt "$BASE/log/ops/query?page=1&size=5" >/dev/null || true
 done
 echo "done; wait for Vector to flush to ClickHouse, then run:"
 echo "  cd agent && python -m tracepilot scan"

@@ -122,7 +122,7 @@ python -m tracepilot scan                        # 检测异常
 python -m tracepilot scan --diagnose             # 检测并自动诊断
 python -m tracepilot findings                    # 查看巡检结果
 python -m tracepilot run --case <finding-id>     # 手动诊断某条 Finding
-python -m tracepilot serve --port 8000           # Agent Web 控制台
+python -m tracepilot serve --port 8090           # Agent Web 控制台
 python -m tracepilot mcp                         # stdio MCP Server
 ```
 
@@ -137,6 +137,8 @@ python -m tracepilot mcp                         # stdio MCP Server
 
 诊断输出包含根因服务、类别、严重度、置信度、证据列表和按优先级排列的处置建议。
 
+模块细节、配置与工具清单见 [agent/README.md](agent/README.md)。
+
 ## 关键接口
 
 ### 业务 API（经网关）
@@ -145,7 +147,7 @@ python -m tracepilot mcp                         # stdio MCP Server
 |---|---|---|
 | POST | `/api/v1/register` | 注册 |
 | POST | `/api/v1/login` | 登录 |
-| GET | `/api/v1/users/me` | 当前用户 |
+| GET | `/api/v1/profile` | 当前用户 |
 | GET | `/api/v1/log/ops/query` | 访问日志查询 |
 | POST | `/api/v1/log/ops/query` | 复杂条件查询 |
 | GET | `/api/v1/log/metrics` | 指标查询 |

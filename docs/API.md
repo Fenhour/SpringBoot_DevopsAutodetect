@@ -14,14 +14,12 @@
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | POST | `/api/v1/register` | 注册；支持用户名、邮箱、手机号凭证 |
-| POST | `/api/v1/register/email_code` | 发送邮箱验证码 |
-| POST | `/api/v1/register/phone_code` | 发送手机验证码 |
 | POST | `/api/v1/login` | 登录 |
 | POST | `/api/v1/logout` | 登出 |
 | POST | `/api/v1/deregister` | 注销账号 |
-| GET | `/api/v1/users/me` | 当前用户档案 |
-| PATCH | `/api/v1/users/me` | 更新昵称、扩展属性 |
-| POST | `/api/v1/password/change` | 修改密码 |
+| GET | `/api/v1/profile` | 当前用户档案 |
+| PATCH | `/api/v1/profile` | 更新昵称、扩展属性 |
+| PUT | `/api/v1/password` | 修改密码 |
 | GET | `/api/v1/permissions` | 当前用户有效权限码 |
 | GET | `/api/v1/groups` | 当前用户所属分组 |
 
@@ -41,16 +39,16 @@
 |---|---|---|
 | GET | `/api/v1/sessions` | 在线设备列表 |
 | DELETE | `/api/v1/sessions/{sessionId}` | 下线指定会话 |
-| DELETE | `/api/v1/sessions/others` | 下线其他设备 |
+| DELETE | `/api/v1/devices/{deviceId}` | 下线指定设备 |
 
 ## 3. 权限与审批
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| POST | `/api/v1/permission-applications` | 提交权限申请 |
-| GET | `/api/v1/permission-applications` | 查看申请 |
-| POST | `/api/v1/permission-applications/{id}/approve` | 审批通过 |
-| POST | `/api/v1/permission-applications/{id}/reject` | 驳回 |
+| POST | `/api/v1/permissions/apply` | 提交权限申请 |
+| GET | `/api/v1/permissions/applications` | 查看申请 |
+| POST | `/api/v1/admin/user-permissions/{id}/approve` | 审批通过 |
+| POST | `/api/v1/admin/user-permissions/{id}/reject` | 驳回 |
 
 管理员接口位于 `/api/v1/admin/**`，覆盖用户、分组、权限与分组权限的增删改查；均要求 admin 角色。
 
@@ -59,11 +57,12 @@
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET/POST | `/api/v1/templates` | 模板列表 / 创建 |
-| GET/PUT/DELETE | `/api/v1/templates/{id}` | 模板详情 / 更新 / 删除 |
+| GET/DELETE | `/api/v1/templates/{id}` | 模板详情 / 删除 |
+| PUT | `/api/v1/templates/{id}/status` | 更新模板状态 |
 | GET/POST | `/api/v1/msg/carriers` | 通道载体列表 / 创建 |
 | PUT/DELETE | `/api/v1/msg/carriers/{id}` | 更新 / 删除载体 |
 | POST | `/api/v1/send/instant` | 即时发送 |
-| GET | `/api/v1/messages` | 发送记录 |
+| GET | `/api/v1/sending-records` | 发送记录 |
 
 通道类型：`IN_APP`、`EMAIL`、`TENCENT_SMS`。短信/邮件需要对应服务商配置。
 
