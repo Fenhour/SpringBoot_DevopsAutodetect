@@ -1,0 +1,62 @@
+runbooks:
+  - id: RB-5XX-LATENCY
+    title: 5xx 与 P95 延迟同时升高
+    tags: [5xx, latency, p95, error_rate, gateway, topbiz, user-service]
+    content: |
+      现象：错误率与 P95 同时抬升，通常先出现延迟后出现 5xx。
+      排查：
+      1. 对比 error_rate、p95、qps 的异常起点，确认是流量、依赖还是自身资源问题。
+      2. 用 search_logs 查看 5xx 的服务与错误签名，区分 Hikari 连接池、Redis 超时、下游 5xx。
+      3. 用 get_trace 找最深失败 span；若失败点在 topbiz 且下游正常，优先检查网关线程池和超时配置。
+      4. 用 list_deployments 核对最近发布与配置变更。
+      处置：回滚最近变更、扩容实例、对非核心接口限流降级；恢复后复核 error_rate 与 p95。
+  - id: RB-AUTH-401
+    title: 401/403 突增
+    tags: [401, 403, auth, jwt, session, shiro, user-service, topbiz]
+    content: |
+      现象：登录或受保护接口 401/403 增加，业务错误码可能与鉴权失败相关。
+      排查：
+      1. 按 uri 与 client_ip 聚合，确认是单客户端、单接口还是全局。
+      2. 检查 Redis 会话是否可读写，TopBiz 与 user-service 的会话/凭证校验是否一致。
+      3. 核对近期 JWT、Shiro、Redis 或网关配置变更。
+      处置：回滚鉴权相关变更；清理异常会话；必要时临时放宽白名单并保留审计记录。
+  - id: RB-SLOW-QUERY
+    title: log-service / ClickHouse 查询变慢
+    tags: [clickhouse, slow_query, log-service, p95, timeout]
+    content: |
+      现象：日志查询接口 P95 升高，log-service 自身 CPU 正常，ClickHouse 查询耗时增加。
+      排查：
+      1. 对比 log-service 与 topbiz 的 p95，确认延迟是否来自下游查询。
+      2. 检查查询条件是否缺少时间范围、service_name 或分区裁剪。
+      3. 查看 ClickHouse 慢查询与 parts/merge 状态。
+      处置：为查询补时间范围与分区过滤、限制返回行数、增加只读副本或调整 max_execution_time。
+  - id: RB-REDIS
+    title: Redis 会话/缓存异常
+    tags: [redis, session, cache, timeout, topbiz, user-service]
+    content: |
+      现象：登录态丢失、接口超时或 5xx，错误日志出现 Redis timeout / connection refused。
+      排查：
+      1. 检查 Redis 连接数、内存、主从状态与网络延迟。
+      2. 对比 topbiz 与 user-service 的错误签名，确认是共享会话还是单服务缓存。
+      3. 核对最近 Redis 配置、密码或网络策略变更。
+      处置：恢复 Redis 可用性；必要时降级为无会话只读；扩容连接池并设置合理超时。
+  - id: RB-DB-POOL
+    title: 数据库连接池耗尽
+    tags: [mysql, hikari, connection_pool, resource_exhaustion, user-service, message-service]
+    content: |
+      现象：接口大量 500，日志出现 HikariPool Connection is not available 或 connection pool exhausted。
+      排查：
+      1. 查看 active/idle/waiting 与获取连接超时时间。
+      2. 对比 QPS 与慢 SQL，判断是流量突增、慢查询占用还是连接池配置过小。
+      3. 核对最近连接池配置与数据库发布变更。
+      处置：回滚连接池配置；终止长事务与慢查询；扩容池大小前先确认数据库连接上限。
+  - id: RB-CAPACITY
+    title: 磁盘或内存容量不足
+    tags: [disk, memory, oom, capacity, restart]
+    content: |
+      现象：服务重启、写入失败、GC 时间升高或节点磁盘水位告警。
+      排查：
+      1. 查看节点磁盘、inode、容器内存与重启次数。
+      2. 定位日志/临时文件/数据目录的增长来源。
+      3. 核对最近批量任务、日志保留策略与发布变更。
+      处置：清理过期日志与临时文件；调整保留策略；扩容磁盘或内存；为关键服务设置水位告警。

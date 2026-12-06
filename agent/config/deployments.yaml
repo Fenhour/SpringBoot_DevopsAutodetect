@@ -1,0 +1,23 @@
+# 发布记录由 CI/CD 或发布脚本维护；Agent 用它做变更关联。
+# deployed_at 使用 ISO-8601，时区 Asia/Shanghai。
+deployments:
+  - service: topbiz
+    version: 1.0.0
+    deployed_at: "2026-12-06T02:00:00+08:00"
+    operator: release-bot
+    summary: 发布网关 1.0.0：统一会话校验、内部调用超时与访问日志字段
+  - service: user-service
+    version: 1.0.0
+    deployed_at: "2026-12-06T02:00:00+08:00"
+    operator: release-bot
+    summary: 发布用户服务 1.0.0：RBAC 权限聚合与多端会话管理
+  - service: message-service
+    version: 1.0.0
+    deployed_at: "2026-12-06T02:00:00+08:00"
+    operator: release-bot
+    summary: 发布消息服务 1.0.0：站内信、短信、邮件通道
+  - service: log-service
+    version: 1.0.0
+    deployed_at: "2026-12-06T02:00:00+08:00"
+    operator: release-bot
+    summary: 发布日志服务 1.0.0：访问日志查询与指标聚合

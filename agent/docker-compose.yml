@@ -1,0 +1,26 @@
+services:
+  tracepilot:
+    build: .
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TRACEPILOT_BACKEND: spring
+      TRACEPILOT_CLICKHOUSE_URL: ${TRACEPILOT_CLICKHOUSE_URL:-http://host.docker.internal:8123}
+      TRACEPILOT_CLICKHOUSE_DATABASE: ${TRACEPILOT_CLICKHOUSE_DATABASE:-devops}
+      TRACEPILOT_CLICKHOUSE_USER: ${TRACEPILOT_CLICKHOUSE_USER:-devops_agent}
+      TRACEPILOT_CLICKHOUSE_PASSWORD: ${TRACEPILOT_CLICKHOUSE_PASSWORD:-devops_agent_readonly}
+      TRACEPILOT_PROVIDER: ${TRACEPILOT_PROVIDER:-deepseek}
+      TRACEPILOT_MODEL: ${TRACEPILOT_MODEL:-deepseek-chat}
+      TRACEPILOT_BASE_URL: ${TRACEPILOT_BASE_URL:-https://api.deepseek.com}
+      TRACEPILOT_API_KEY: ${DEEPSEEK_API_KEY:-}
+      TRACEPILOT_DATA_DIR: /app/data
+      TRACEPILOT_RUNS_DIR: /app/runs
+    volumes:
+      - tracepilot-data:/app/data
+      - tracepilot-runs:/app/runs
+
+volumes:
+  tracepilot-data:
+  tracepilot-runs:

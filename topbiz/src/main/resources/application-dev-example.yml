@@ -1,0 +1,47 @@
+# ==========================================
+# 复制此文件为 application-dev.yml，修改为你的本地配置
+#   cp application-dev-example.yml application-dev.yml
+# application-dev.yml 已在 .gitignore 中，不会被提交
+# ==========================================
+
+spring:
+  data:
+    redis:
+      host: your_redis_host
+      port: 6379
+      password: your_redis_password
+      database: 0
+      timeout: 10000ms
+
+devops:
+  services:
+    user-url: http://localhost:8081
+    message-url: http://localhost:8082
+    log-url: http://localhost:8083
+  messaging:
+    welcome:
+      template-id: 1
+      channel-type: IN_APP
+    template:
+      default-status: DRAFT
+  oauth:
+    feishu:
+      enabled: false
+      app-id: ${FEISHU_APP_ID:}
+      app-secret: ${FEISHU_APP_SECRET:}
+      redirect-uri: ${FEISHU_REDIRECT_URI:http://localhost:8080/api/v1/oauth/feishu/callback}
+    wechat:
+      enabled: false
+      app-id: ${WECHAT_APP_ID:}
+      app-secret: ${WECHAT_APP_SECRET:}
+      redirect-uri: ${WECHAT_REDIRECT_URI:http://localhost:8080/api/v1/oauth/wechat/callback}
+      token: ${WECHAT_TOKEN:}
+      aes-key: ${WECHAT_AES_KEY:}
+  access-log:
+    service-name: topbiz
+    output-dir: ../shared-logs/access
+    file-pattern: "access-{date}.jsonl"
+    log-body: true
+    body-on-error-only: true
+    max-body-length: 4096
+    slow-request-threshold-ms: 3000

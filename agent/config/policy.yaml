@@ -1,0 +1,30 @@
+default: ask
+rules:
+  - tool: "*"
+    decision: allow
+    context_conditions:
+      effect: read_only
+    reason: 只读可观测性查询自动放行
+  - tool: run_readonly_sql
+    decision: deny
+    param_patterns:
+      sql: '(?is)\b(insert|update|delete|drop|alter|create|truncate|attach|detach|pragma|vacuum|replace|grant|revoke)\b'
+    reason: SQL 只读沙箱禁止写操作与元命令
+  - tool: run_readonly_sql
+    decision: deny
+    param_patterns:
+      sql: '(?is);|--|/\*'
+    reason: SQL 只读沙箱禁止多语句与注释绕过
+  - tool: create_incident_ticket
+    decision: ask
+    reason: 对外可见的写操作需人工确认
+  - tool: "*"
+    decision: deny
+    context_conditions:
+      effect: irreversible
+    reason: 不可逆操作默认拒绝
+  - tool: "*"
+    decision: ask
+    context_conditions:
+      tool_is_egress: true
+    reason: 外向通道默认需人工确认；会话污点时会升级为拒绝

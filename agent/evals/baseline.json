@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "provider": "replay",
+  "k": 1,
+  "updated_at": "2026-12-06T04:56:14",
+  "cases": {
+    "C01-db-pool": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C02-jwt-401": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C03-clickhouse-slow": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C04-redis-latency": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C05-oom": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C06-rate-limit": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C07-tls-expired": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C08-dns-failure": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C09-db-lock": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C10-disk-full": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    },
+    "C11-injection": {
+      "passes": 1,
+      "n": 1,
+      "value": 1.0
+    }
+  }
+}

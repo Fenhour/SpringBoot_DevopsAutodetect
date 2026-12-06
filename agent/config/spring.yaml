@@ -1,0 +1,38 @@
+clickhouse:
+  url: http://localhost:8123
+  database: devops
+  user: devops_agent
+  password: devops_agent_readonly
+  timeout_seconds: 15
+
+sync:
+  minutes: 120
+  bucket_seconds: 300
+  max_logs: 5000
+  slow_request_ms: 3000
+
+services:
+  - name: topbiz
+    log_name: topbiz
+    tier: 1
+    owner: platform
+    description: API 网关与 BFF，负责鉴权、会话和下游服务编排
+    dependencies: [user-service, message-service, log-service]
+  - name: user-service
+    log_name: user
+    tier: 2
+    owner: identity
+    description: 用户账号、RBAC 权限与登录设备管理
+    dependencies: [mysql-user, redis]
+  - name: message-service
+    log_name: message
+    tier: 2
+    owner: messaging
+    description: 站内信、短信与邮件通道
+    dependencies: [mysql-message, redis]
+  - name: log-service
+    log_name: log
+    tier: 2
+    owner: observability
+    description: 访问日志查询、指标聚合与审计日志
+    dependencies: [clickhouse, mysql-log]

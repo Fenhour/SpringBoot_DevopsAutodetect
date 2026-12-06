@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: message-service
+  profiles:
+    active: dev
+
+server:
+  port: 8082

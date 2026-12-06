@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "tracepilot": {
+      "command": "python",
+      "args": ["-m", "tracepilot.mcp.server"],
+      "env": {
+        "TRACEPILOT_BACKEND": "spring",
+        "TRACEPILOT_CLICKHOUSE_URL": "http://localhost:8123",
+        "TRACEPILOT_CLICKHOUSE_USER": "devops_agent",
+        "TRACEPILOT_CLICKHOUSE_PASSWORD": "devops_agent_readonly"
+      }
+    }
+  }
+}

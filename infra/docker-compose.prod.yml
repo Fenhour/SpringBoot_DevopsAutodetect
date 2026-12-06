@@ -1,0 +1,15 @@
+# Production overlay: do not publish internal infra ports to the host.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+services:
+  mysql:
+    ports: !reset []
+
+  redis:
+    ports: !reset []
+
+  clickhouse:
+    ports: !reset []
+
+  agent:
+    ports: !reset []

@@ -1,0 +1,46 @@
+incidents:
+  - id: INC-2026-0412
+    service: user-service
+    category: resource_exhaustion
+    symptom: 登录接口 5xx 升高，P95 从 120ms 升到 2s
+    root_cause: 发布将 Hikari maxPoolSize 从 50 调整为 5，连接池耗尽
+    fix: 回滚连接池配置并复核 active/idle/waiting
+    tags: [hikari, connection_pool, 5xx, latency]
+    confidence: 0.95
+    verified: true
+  - id: INC-2026-0508
+    service: topbiz
+    category: misconfiguration
+    symptom: 登录后立即 401，前端反复跳转登录页
+    root_cause: 网关会话 Cookie 的 SameSite 与前端域名不匹配
+    fix: 修正 Cookie 属性并重启网关
+    tags: [session, cookie, 401, gateway]
+    confidence: 0.9
+    verified: true
+  - id: INC-2026-0619
+    service: log-service
+    category: slow_dependency
+    symptom: 日志查询接口超时，topbiz 返回 504
+    root_cause: 查询缺少时间范围导致 ClickHouse 扫描全部分区
+    fix: 强制时间范围与 service_name 过滤，限制返回行数
+    tags: [clickhouse, slow_query, timeout]
+    confidence: 0.93
+    verified: true
+  - id: INC-2026-0723
+    service: message-service
+    category: dependency_degradation
+    symptom: 验证码发送成功率下降，接口 P99 升高
+    root_cause: Redis 主节点抖动导致验证码读写超时
+    fix: 切换 Redis 主节点并增加超时重试
+    tags: [redis, verification_code, timeout]
+    confidence: 0.88
+    verified: true
+  - id: INC-2026-0902
+    service: user-service
+    category: database_lock
+    symptom: 权限查询偶发超时，数据库连接堆积
+    root_cause: 在线 DDL 持有元数据锁，阻塞权限表查询
+    fix: 在低峰执行 DDL，并设置 lock_wait_timeout
+    tags: [mysql, ddl, metadata_lock]
+    confidence: 0.86
+    verified: true
