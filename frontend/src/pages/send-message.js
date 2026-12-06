@@ -76,7 +76,7 @@ export function renderSendMessagePage(container) {
             <select class="input" id="send-channel">
               <option value="IN_APP">IN_APP（站内信）</option>
               <option value="EMAIL">EMAIL（邮件）</option>
-              <option value="TENCENT_SMS">TENCENT_SMS（短信 — 501 未实现）</option>
+              <option value="TENCENT_SMS">TENCENT_SMS（短信通道）</option>
             </select>
           </div>
 
@@ -187,7 +187,7 @@ export function renderSendMessagePage(container) {
 
       if (!templateId) { showFormMsg(msgEl, '请选择模板', false); return; }
       if (!receiver) { showFormMsg(msgEl, '请填写接收人', false); return; }
-      if (channelType === 'TENCENT_SMS') { showFormMsg(msgEl, '短信功能开发中（501）', false); return; }
+      if (channelType === 'TENCENT_SMS') { showFormMsg(msgEl, '短信通道未配置，请更换通道', false); return; }
 
       // Validate scheduled time
       if (sendMode === 'scheduled') {
@@ -230,7 +230,7 @@ export function renderSendMessagePage(container) {
             if (scheduledInput) scheduledInput.value = '';
           }
         } else if (r.data?.code === 501) {
-          showFormMsg(msgEl, '功能开发中，敬请期待', false);
+          showFormMsg(msgEl, '该通道暂不可用，请更换通道', false);
         } else {
           showFormMsg(msgEl, r.data?.message || '发送失败', false);
         }

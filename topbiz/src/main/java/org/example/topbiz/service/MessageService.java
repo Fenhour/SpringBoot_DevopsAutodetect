@@ -398,7 +398,7 @@ public class MessageService {
 
         if (MessageConstants.isReservedChannel(channelType)) {
 
-            throw new InternalServiceException(501, "渠道未实现: " + channelType);
+            throw new InternalServiceException(501, "渠道暂不可用: " + channelType);
 
         }
 

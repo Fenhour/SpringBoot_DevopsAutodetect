@@ -372,7 +372,7 @@ export function checkApiResponse(data, successMsg = '操作成功') {
     return { ok: true, message: successMsg };
   }
   if (data.code === 501) {
-    return { ok: false, message: '功能开发中，敬请期待' };
+    return { ok: false, message: '该通道暂不可用，请更换通道或联系管理员' };
   }
   return { ok: false, message: data.message || `错误 (code=${data.code})` };
 }
